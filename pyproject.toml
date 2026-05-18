@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=80.9.0", "wheel>=0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "osm-ai-mirror"
+version = "0.1.0"
+description = "Maryland/DC OpenStreetMap AI mirror prototype"
+requires-python = ">=3.13"
+readme = "README.md"
+
+[tool.setuptools]
+py-modules = ["config"]
+packages = ["osm_ai_mirror", "normalize", "embed", "gateway"]
+package-dir = {osm_ai_mirror = "src/osm_ai_mirror"}
+
+[tool.black]
+line-length = 88
+target-version = ["py313"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+src = ["src", "db", "normalize", "embed", "gateway", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ANN"]
+ignore = ["ANN401"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+ignore_missing_imports = true
+files = ["config.py", "db", "normalize", "embed", "gateway", "src", "tests"]
+
+[tool.pytest.ini_options]
+addopts = "--cov=. --cov-report=term-missing --cov-fail-under=80"
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.coverage.run]
+omit = [
+  "db/*",
+  "ingest/*",
+  "normalize/run.py",
+  "normalize/audit.py",
+  "embed/create_*.py",
+  "embed/generate_text.py",
+  "embed/validate.py",
+  "tests/*",
+]
